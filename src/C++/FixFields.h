@@ -6120,6 +6120,8 @@ DEFINE_BOOLEAN(AnonymousTradeIndicator);
 DEFINE_STRING(SecurityReferenceDataSupplement);
 DEFINE_INT(MultiJurisdictionReportingIndicator);
 DEFINE_INT(SelfMatchPreventionInstruction);
+DEFINE_QTY(NoChildOrders);
+DEFINE_STRING(ParentClOrdID);
 } // namespace FIX
 
 #ifdef ReplaceText

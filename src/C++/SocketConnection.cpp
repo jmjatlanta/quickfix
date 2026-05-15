@@ -160,15 +160,14 @@ bool SocketConnection::read(SocketAcceptor &acceptor, SocketServer &server) {
       }
 
       m_pSession = Session::lookupSession(message, true);
-      if (!isValidSession()) {
-        m_pSession = 0;
-        if (acceptor.getLog()) {
+      if (isValidSession()) {
+        m_pSession = acceptor.getSession(message, *this);
+      } else {
+        m_pSession = acceptor.onDynamicSession(message, *this);
+        if (!m_pSession && acceptor.getLog()) {
           acceptor.getLog()->onEvent("Session not found for incoming message: " + message);
           acceptor.getLog()->onIncoming(message);
         }
-      }
-      if (m_pSession) {
-        m_pSession = acceptor.getSession(message, *this);
       }
       if (m_pSession) {
         m_pSession->next(message, UtcTimeStamp::now());

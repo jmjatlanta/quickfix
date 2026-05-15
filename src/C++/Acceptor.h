@@ -73,6 +73,7 @@ public:
   bool isLoggedOn() const;
 
   Session *getSession(const std::string &msg, Responder &);
+  virtual Session *onDynamicSession(const std::string &, Responder &) { return nullptr; }
 
   const std::set<SessionID> &getSessions() const { return m_sessionIDs; }
   Session *getSession(const SessionID &sessionID) const;

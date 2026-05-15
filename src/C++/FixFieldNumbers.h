@@ -6119,6 +6119,8 @@ const int AnonymousTradeIndicator = 2961;
 const int SecurityReferenceDataSupplement = 2962;
 const int MultiJurisdictionReportingIndicator = 2963;
 const int SelfMatchPreventionInstruction = 2964;
+const int NoChildOrders = 5001;
+const int ParentClOrdID = 5002;
 } // namespace FIELD
 
 #ifdef ReplaceText
